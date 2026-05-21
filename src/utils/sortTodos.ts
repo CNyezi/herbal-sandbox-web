@@ -11,5 +11,8 @@ export interface Todo {
  * across engines for equal priorities. Issue 2 asks for stable sort.
  */
 export function sortTodos(todos: Todo[]): Todo[] {
-  return [...todos].sort((a, b) => b.priority - a.priority);
+  return [...todos].sort((a, b) => {
+    const priority = b.priority - a.priority;
+    return priority === 0 ? a.createdAt - b.createdAt : priority;
+  });
 }

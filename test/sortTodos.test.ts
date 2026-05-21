@@ -17,4 +17,10 @@ describe('sortTodos', () => {
     sortTodos(input);
     expect(input).toEqual(snapshot);
   });
+
+  it('orders equal priorities by createdAt ascending', () => {
+    const input = [mk('later', 2), mk('middle', 2), mk('earlier', 2)];
+    input[0]!.createdAt = 300; input[1]!.createdAt = 200; input[2]!.createdAt = 100;
+    expect(sortTodos(input).map(t => t.id)).toEqual(['earlier', 'middle', 'later']);
+  });
 });
